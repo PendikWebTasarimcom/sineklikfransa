@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #83bd81;
+  --primary-dark: #6aab68;
+  --primary-light: #e8f5e8;
+  --secondary: #404e5e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #404e5e;
+  background: #ffffff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f1; }
+::-webkit-scrollbar-thumb { background: #83bd81; border-radius: 3px; }
+
+/* FAQ accordion */
+details summary { cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon-plus { display: none; }
+details:not([open]) .faq-icon-minus { display: none; }
+details[open] summary .faq-arrow { transform: rotate(180deg); }
+
+/* Section padding */
+.section-pad { padding: 80px 0; }
+@media (max-width: 768px) {
+  .section-pad { padding: 56px 0; }
+}
+
+/* Mobile bottom bar clearance */
+@media (max-width: 768px) {
+  body { padding-bottom: 72px; }
+}
+
+/* Smooth transitions */
+a, button { transition: all 0.2s ease; }
+
+/* Table styles */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.data-table th {
+  background: #404e5e;
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+}
+.data-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #e8f5e8;
+}
+.data-table tr:nth-child(even) td {
+  background: #f0faf0;
+}
+.data-table tr:hover td {
+  background: #e8f5e8;
+}
+
+/* Product card hover */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(64, 78, 94, 0.12);
+}
+
+/* Process step connector */
+.step-line::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  left: calc(50% + 32px);
+  width: calc(100% - 64px);
+  height: 2px;
+  background: linear-gradient(90deg, #83bd81 0%, #e8f5e8 100%);
+}
+@media (max-width: 768px) {
+  .step-line::after { display: none; }
+}
+
+/* Region badge */
+.region-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #e8f5e8;
+  color: #404e5e;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
